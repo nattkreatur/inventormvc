@@ -1,0 +1,14 @@
+@model IEnumerable<Product>
+
+<h1>Produkter</h1>
+<p>@DateTime.Now</p> <!--C# kod hanteras serverside och syns ej i webbläsarens inspector-->
+<p>@ViewBag.hej</p>
+
+@foreach(var product in Model)
+{
+    <h2>@product.Name</h2>
+    <a href="info/@product.ProductId">Tryck här för mer info</a>
+    <p>@product.ProductId</p>
+    <p>@product.Description</p>
+    <p><b>@product.Price:-</b></p>
+}

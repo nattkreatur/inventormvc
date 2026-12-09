@@ -1,6 +1,9 @@
+using mvc.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddScoped<IProductRepository, MockProductRepository>();//dependency injection :D
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
