@@ -32,6 +32,7 @@ public class MockProductRepository : IProductRepository
             Price=1399},
     };
 
+    //Tar emot en int för att plocka ut en specifik produkt baserat på dess Produkt-ID.
     public Product? GetProductById(int productId) => AllProducts.FirstOrDefault(p => p.ProductId == productId);
 
 
