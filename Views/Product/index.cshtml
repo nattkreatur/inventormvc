@@ -1,15 +1,17 @@
 @model IEnumerable<Product>
 
-<h1>Produkter</h1>
-<p>@DateTime.Now</p> <!--C# kod hanteras serverside och syns ej i webbläsarens inspector-->
-<p>@ViewBag.hej</p>
-<p>Antal artiklar i lager: @Model.Count()</p>
+<div class="text-center">
 
-@foreach(var product in Model)
-{
-    <h2>@product.Name</h2>
-    <img src="~/img/mini_@(product.ProductId).png" alt="En produktbild på @(product.Name)">
-    <p><a href="/Product/info/@product.ProductId">Större bild</a></p>
-    <p>@product.Description</p>
-    <p><b>@product.Price:-</b></p>
-}
+    <h1>Produkter</h1>
+
+    <p>Antal artiklar i lager: @Model.Count()</p>
+
+    @foreach(var product in Model)
+    {
+        <h2>@product.Name</h2>
+        <img src="~/img/mini_@(product.ProductId).png" alt="En produktbild på @(product.Name)">
+        <p><a href="~/Product/info/@product.ProductId">Större bild</a></p>
+        <p>@product.Description</p>
+        <p><b>@product.Price:-</b></p>
+    }
+</div>

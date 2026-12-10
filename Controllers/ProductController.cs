@@ -13,9 +13,10 @@ public class ProductController : Controller
         _productRepository = productRepository;
     }
 
+
     public IActionResult Index()
     {
-        ViewBag.hej = "Hej från ProductController";
+        //ViewBag.hej = "Hej från ProductController";
         return View(_productRepository.AllProducts);
     }
 
