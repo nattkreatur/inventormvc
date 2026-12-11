@@ -1,30 +1,37 @@
-Hemsida för Slöjdmästaren
+//////////////////////////////
+//Hemsida för Slöjdmästaren///
+//////////////////////////////
 
+*****************************************************************************************************************************************************************
 Om: 
 
 Sidan är skapad med hjälp av .NET.Asp MVC.
 En hemsida med produkter och kontaktinformation till en slöjdlärare och uppfinnare som kallar sig för Slöjdmästaren.
 
-Starta programmet:
+*****************************************************************************************************************************************************************
+
+Hur du startar programmet:
+
 Förutsatt att du har .NET SDK installerat så börjar du med att klona ner repot till din hårddisk.
 Därefter ställer du dig i root-mappen, detta kan du göra genom terminalen eller i Windows genom att högerklicka på mappen och välja "Öppna i terminal".
 Kör kommandot dotnet run(eller dotnet watch) för att starta en lokal server. Du kan sedan titta på sidan genom den localhost-adress som visas i terminalen.
 
+*****************************************************************************************************************************************************************
 
+Om struktur:
 
+Strukturen är byggd efter MVC-mönstret(Models, Views, Controllers).
 
-Om programmets datastruktur:
+Under Home controller ligger startsidan och kontakt-sidan. De delar controller för att de har samma ansvarsområde, att presentera enkel textpresentation.
 
-Jag valde att lägga kontaktsidan under Home-controllern då det inte kändes motiverat att skapa en separat ny controller för en så liten sak. Detta beror på att jag anser dem ha
-ungefär samma ansvarsområde: att presentera enkel information.
+Under Product controller ligger indexsidan för produkter. Product har ett helt eget ansvarsområde och är därför separerad från Home.
+Själva produkterna skapas som objekt i MockProductRepository. De är instanser av Product-klassen och läggs till i en lista.
+Produkterna hämtas som IEnumerable genom egenskapen AllProducts. IEnumerable är bra här för att det inte är beronde av en viss typ av lista så listan kan lätt bytas ut.
 
-Däremot har jag skapat en ny controller för att hantera produkter och produktsidorna. Det är fördelaktigt att ha detta i en egen controller-struktur då detta är helt eget ansvarsområde.
-Hade man haft dem båda under samma hade det också funnits en risk att home-controllern med tiden hade växt sig onödigt stor och komplicerad.
+Sedan används ett interface för att för att controllern ska kunna hämta listan med produkter från från Models och presentera dem i Views.
+Tanken är att MockProductRepository senare ska kunna ersättas och resten av koden ska isåfall fortsatt kunna stå sig bra.
 
-Under models skapade jag en klass för produkterna och ett interface för att controllern ska kunna hämta produkterna. Jag skapade också en klass som heter MockProductRepository
-där produkter kan skapas som objekt och sparas i en lista. På detta vis med objekt som sparas i listor blir produktlistan väldigt enkelt att bygga ut i framtiden.
+Fördelen med strukturen som helhet är att produkterna samlas på ett ställe och att sortimentet enkelt kan uppdateras.
 
-Dessa produkter hämtas genom interfacet av controllern och visas sedan dynamiskt i Views. Nya produkter kan läggas till utan att ändra koden i  views.
-
-Genom att använda interface är det också förberett för att i framtiden byta ut min nuvarande produktlista mot exempelvis en databas.
+*****************************************************************************************************************************************************************
 
